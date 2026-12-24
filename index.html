@@ -13,7 +13,6 @@
 <link rel="preload" href="assets/fonts/ma-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ma-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<script defer src="assets/gsap-bundle.min.js"></script>
 <style>
 :root{
   color-scheme:dark;
@@ -549,6 +548,93 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}
 }
 </style>
+<style data-polish>
+/* --- fixes, phone first --- */
+:root{--half:url(media/tx-halftone.webp);--paper:url(media/tx-paper.webp)}
+.charts{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.charts{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.eyebrow,.swipe,.panel h5,.fab h5,.sh-l,.qn{font-size:13px;letter-spacing:.08em}
+.chip,.hero .meta .chip{font-size:13px}
+.story .chips .chip{padding:7px 11px}
+.phone .chip{font-size:9px}
+.per small,.vote,.pbox h3 small,.evo .cnt,.ch b{font-size:13px;letter-spacing:.02em}
+.evo .lh{font-size:12px;letter-spacing:.03em}
+.note,.quote small,.vmeta small,.dsr small,.sru,.lane small,.rcap,.pmean small,.sh-note{font-size:14px}
+.note,.vmeta small,.dsr small,.sru,.rcap,.lane:not(.de2) small{color:#B9B9B9}
+.gaxis,.gr .t i span{font-size:12px}
+.legendf{font-size:13px!important}
+.fy em,.fno{font-size:13px;letter-spacing:0;color:#ddd}
+.fqq{font-size:14.5px;border-radius:22px}
+.fy,.fno{opacity:.5}
+.swt small{display:none}.swt i{font-size:12.5px;opacity:.9}.swt{padding:30px 9px 10px}.swt .ic{top:9px}.swt b{font-size:clamp(20px,5.4vw,32px)}
+.donut{grid-template-columns:128px minmax(0,1fr);gap:14px}.legend{font-size:14px}
+.gaxis div:last-child span:first-child{translate:-50% 0}.gr .t i span{letter-spacing:-.04em;right:5px}
+@media (max-width:899px){.hero .spark{display:none}}
+.dsr small,.fqq,.swt b{word-break:normal}
+.donut .ctr span small{font-size:11px;color:#c4c4c4}
+.sw::before{font-size:12px;letter-spacing:.04em;top:-25px}
+.sline{gap:34px 8px;padding-top:42px}
+.sw.dim{opacity:.55}
+.nav a{min-height:44px;font-size:12px;letter-spacing:.03em}
+.vbtn{min-height:44px;font-size:13px}
+.tabs button{min-height:44px;font-size:14px}
+.say{position:relative;width:40px;height:40px}.say::after{content:"";position:absolute;inset:-4px}
+.dsb,.btn.sm{min-height:48px;font-size:15px}
+.btn:hover{scale:1.02}.btn:active,.dsb:active,.tabs button:active,.qo button:active{scale:.97}
+.hero h1 span{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.02em .2em .08em;margin:0}
+.hero h1{line-height:1.2}
+.feed{scroll-padding-left:var(--gut)}
+.vwatch div{display:grid;grid-template-columns:auto 1fr}.vwatch b{min-width:0}
+.vframe{background:repeating-linear-gradient(-45deg,#1b1b1b 0 14px,#222 14px 28px)}
+.vframe img{font-size:0}
+.fab{grid-template-columns:minmax(0,.82fr) auto minmax(0,1.25fr);gap:8px}
+.fc{text-overflow:clip}.fn{grid-template-columns:minmax(0,1fr) auto}.fqq>span{min-width:0}
+@media (max-width:759px){.fc{font-size:13.5px;padding:12px 9px;letter-spacing:-.01em}.mach{width:62px;border-radius:18px;font-size:12px}}
+.paper{line-height:2.15;background:linear-gradient(rgba(246,244,251,.6),rgba(246,244,251,.6)),var(--paper) 0 0/256px,#F6F4FB}
+.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#161616}
+.rtext,.quote{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--paper);background-size:256px}
+@media (max-width:759px){.qnext,#vtest{width:100%}.exbar .btn{flex:1 1 auto}}
+
+/* --- first screen: words, buttons, then the phone --- */
+.hero{background:linear-gradient(rgba(243,240,123,.35),rgba(243,240,123,.35)),var(--half) 0 0/160px,var(--yel)}
+@media (max-width:899px){
+  .hero{padding-top:14px}
+  .hero-stage{gap:16px}
+  .hero-stage>div:nth-child(3){order:1;display:flex;flex-direction:column-reverse}
+  .hero-stage>div:nth-child(1){order:0}.hero-stage>.phwrap{order:2;margin-top:8px}
+  .hero .lede{margin-top:12px;max-width:none}
+  .hero .row{margin-top:0;flex-wrap:nowrap}.hero .row .btn{flex:1 1 auto;padding:18px 12px;white-space:nowrap}
+  .hero .meta{margin-top:14px}
+  .hero .phone{margin-bottom:-46%}
+  .hero .doodle.d1{bottom:auto;top:44%}
+}
+
+/* --- story cards: printed cut-outs --- */
+.story .card{min-height:286px;background-image:var(--half);background-size:160px}
+.story .cut{position:absolute;right:10px;top:54px;width:min(58%,186px);height:auto;filter:drop-shadow(3px 5px 0 rgba(22,22,22,.9));pointer-events:none;z-index:0}
+.story .card>*:not(.cut):not(.heart){position:relative;z-index:1}
+.story .card h4{padding-right:20px}
+.pbox,.per,.evo,.pairbox,.quiz,.lane.de2,.sie.a{background-image:var(--half);background-size:160px}
+
+/* --- the scanner frame and the letter block --- */
+.sline{isolation:isolate}
+.lens{position:absolute;left:0;top:0;width:60px;height:40px;z-index:3;pointer-events:none;opacity:0;--k:var(--lav);background:linear-gradient(var(--k),var(--k)) 0 0/14px 3px,linear-gradient(var(--k),var(--k)) 0 0/3px 14px,linear-gradient(var(--k),var(--k)) 100% 0/14px 3px,linear-gradient(var(--k),var(--k)) 100% 0/3px 14px,linear-gradient(var(--k),var(--k)) 0 100%/14px 3px,linear-gradient(var(--k),var(--k)) 0 100%/3px 14px,linear-gradient(var(--k),var(--k)) 100% 100%/14px 3px,linear-gradient(var(--k),var(--k)) 100% 100%/3px 14px;background-repeat:no-repeat}
+.has-lens .sw.scan-on{box-shadow:none}
+.sort{position:absolute;left:0;top:0;z-index:4;width:1.25em;height:1.5em;display:grid;place-items:center;border-radius:6px;background:var(--half) 0 0/160px,#fff;color:var(--ink);font:800 1em/1 var(--f);box-shadow:inset 0 -.22em 0 #cfcfcf,0 10px 0 -2px rgba(0,0,0,.45);opacity:0;pointer-events:none}
+
+/* --- four faces, four heads --- */
+.per .face svg.hat{position:absolute;left:0;top:0;width:76px;height:76px;overflow:visible}
+
+@media (prefers-reduced-motion:no-preference){
+  .story:active .cut{transform:rotate(-4deg) scale(1.04)}
+  .story .cut{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+}
+@media (min-width:900px){.hero h1{font-size:clamp(22px,2.1vw,31px)}.hero .lede{max-width:25ch}.hero .doodle.d1{left:-26%;bottom:-9%;width:150px}}
+.sru{min-height:2.9em}
+.story:nth-child(2) .cut{width:min(46%,150px);top:64px}
+.nav a{white-space:nowrap}
+</style>
+<script defer src="assets/gsap-bundle.min.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1552,6 +1638,81 @@ function nomenInit(){
   }
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', nomenInit); else nomenInit();
+</script>
+<script data-polish>
+(function(){
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* cut-outs on the story cards */
+  var CUT = [['brief', 342, 407], ['koffer', 414, 372], ['lettern', 413, 248]];
+  $$('.story .card').forEach(function(c, i){ var k = CUT[i]; if(!k) return; var m = document.createElement('img'); m.className = 'cut'; m.src = 'media/' + k[0] + '.webp'; m.width = k[1]; m.height = k[2]; m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; m.setAttribute('aria-hidden', 'true'); c.appendChild(m); });
+
+  /* heads: beret, long hair, beard and glasses, knitted cap with a cross */
+  var HAT = [
+    '<path d="M10 27C8 10 22 1 40 2c20 1 30 11 27 25-9-5-17-6-29-6s-20 2-28 6z" fill="#161616" stroke="#F3F07B" stroke-width="2.5"/><path d="M14 27c16-5 32-5 48 0" stroke="#F3F07B" stroke-width="3" fill="none"/>',
+    '<path d="M38 5C16 5 8 22 9 42c0 9-3 15-6 19 8 2 14-1 17-6-4-9-4-20 0-29 6 1 14-1 19-7 4 6 11 8 18 7 4 9 4 20 0 29 3 5 9 8 17 6-3-4-6-10-6-19C69 22 60 5 38 5z" fill="#EC6F47" stroke="#161616" stroke-width="2.5"/>',
+    '<path d="M13 43c2 22 12 32 25 32s23-10 25-32c-6 5-11 5-15 3-6-3-14-3-20 0-4 2-9 2-15-3z" fill="#DCC5F7" stroke="#161616" stroke-width="2.5"/><path d="M31 54c4 4 10 4 14 0" stroke="#161616" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="none" stroke="#161616" stroke-width="2.5"><circle cx="29" cy="34" r="9"/><circle cx="47" cy="34" r="9"/></g>',
+    '<path d="M11 26C12 10 23 3 38 3s26 7 27 23z" fill="#EC6F47" stroke="#161616" stroke-width="2.5"/><path d="M27 4h7v22h-7zM12 13h52v6H11z" fill="#fff"/><rect x="8" y="22" width="60" height="9" rx="4.500" fill="#fff" stroke="#161616" stroke-width="2.500"/>'
+  ];
+  $$('.per .face').forEach(function(f, i){ if(HAT[i]) f.insertAdjacentHTML('beforeend', '<svg class="hat" viewBox="0 0 76 76" aria-hidden="true">' + HAT[i] + '</svg>'); });
+
+  /* suffixes never break after the hyphen */
+  $$('.fqq, .dsr small, .ch span').forEach(function(e){ Array.prototype.slice.call(e.childNodes).forEach(function(n){
+    if(n.nodeType !== 3 || !/(^| )-[a-z]/.test(n.data)) return; var f = document.createElement('span');
+    n.data.split(/(-[a-z\u00e4\u00f6\u00fc]+[,?]?)/).forEach(function(w){ if(w.charAt(0) === '-'){ var s = document.createElement('span'); s.style.whiteSpace = 'nowrap'; s.style.display = 'inline'; s.textContent = w; f.appendChild(s); } else f.appendChild(document.createTextNode(w)); });
+    e.replaceChild(f, n);
+  }); });
+
+  function motion(){
+    var G = window.gsap; if(still || !G || !window.ScrollTrigger) return;
+    var line = $('#sline');
+
+    /* the frame glides from word to word; a noun gets its capital from a letter block */
+    if(line && window.MutationObserver){
+      var scan = $('#scan'), lens = document.createElement('span'), sort = document.createElement('span'), first = true, busy = false;
+      lens.className = 'lens'; sort.className = 'sort'; scan.classList.add('has-lens');
+      function box(el){ return {x:el.offsetLeft, y:el.offsetTop, w:el.offsetWidth, h:el.offsetHeight}; }
+      function hold(){ if(lens.parentNode !== line){ line.appendChild(lens); line.appendChild(sort); first = true; } }
+      function go(el){
+        hold(); var b = box(el);
+        if(first){ G.set(lens, {x:b.x - 4, y:b.y - 4, width:b.w + 8, height:b.h + 8}); G.fromTo(lens, {opacity:0, scale:1.5}, {opacity:1, scale:1, duration:.3, ease:'power3.out'}); first = false; }
+        else G.to(lens, {x:b.x - 4, y:b.y - 4, width:b.w + 8, height:b.h + 8, opacity:1, duration:.34, ease:'power3.inOut', overwrite:'auto'});
+      }
+      function press(el){
+        hold(); var b = box(el), U = $('.U', el); sort.textContent = U ? U.textContent : '';
+        G.killTweensOf(sort);
+        G.timeline()
+          .set(sort, {x:b.x, y:b.y - 96, rotation:-10, opacity:1, scaleY:1})
+          .to(sort, {y:b.y - 6, rotation:0, duration:.2, ease:'power3.in'})
+          .to(sort, {scaleY:.82, transformOrigin:'50% 100%', duration:.07, yoyo:true, repeat:1})
+          .to(scan, {y:4, duration:.06, yoyo:true, repeat:1, ease:'none'}, '<')
+          .to(sort, {y:b.y - 84, rotation:8, opacity:0, duration:.34, ease:'power2.in'}, '+=.08');
+      }
+      new MutationObserver(function(ms){
+        ms.forEach(function(m){
+          if(m.type !== 'attributes' || !m.target.classList || !m.target.classList.contains('sw')) return;
+          var c = m.target.classList, o = m.oldValue || '';
+          if(c.contains('scan-on') && !/scan-on/.test(o)) go(m.target);
+          if(lens.parentNode === line && ((c.contains('noun') && !/noun/.test(o)) || (c.contains('subst') && !/subst/.test(o)))) press(m.target);
+          if(!$('.scan-on', line) && !$('.sw:not(.dim):not(.noun):not(.start):not(.subst)', line)) G.to(lens, {opacity:0, duration:.3, delay:.3});
+        });
+      }).observe(line, {attributes:true, attributeOldValue:true, attributeFilter:['class'], subtree:true});
+    }
+
+    /* cut-outs: drop in, then shift with the scroll or with the swipe */
+    $$('.story .cut').forEach(function(m, i){
+      G.fromTo(m, {rotation:[9, -9, 12][i]}, {rotation:[-5, 5, -4][i], ease:'none', scrollTrigger:{trigger:m, start:'top bottom', end:'bottom top', scrub:.6}});
+      G.from(m, {scale:.3, y:-60, duration:.8, delay:.15 + i*.1, ease:'back.out(1.8)', scrollTrigger:{trigger:m, start:'top 88%', once:true}});
+    });
+
+    /* the phone rises out of the edge of the page */
+    if(innerWidth < 900 && $('.phwrap')) G.fromTo('.phwrap', {y:26}, {y:-34, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+    $$('.per .hat').forEach(function(h, i){ G.from(h, {y:-46, rotation:i%2 ? 26 : -26, transformOrigin:'50% 60%', opacity:0, duration:.7, delay:.35, ease:'bounce.out', scrollTrigger:{trigger:h.parentNode, start:'top 88%', once:true}}); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', motion); else motion();
+})();
 </script>
 </body>
 </html>
